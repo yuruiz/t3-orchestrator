@@ -1,0 +1,11 @@
+---
+name: code-review-performance
+description: Review large infrastructure-system changes for latency, throughput, memory, CPU, I/O, metadata, and scalability regressions. Use for pull requests affecting request paths, storage, networking, scheduling, caching, background work, or large datasets.
+disable-model-invocation: true
+---
+
+1. **Compare costs at base and head.** Use the same concrete workload and state its frequency, cardinality, payload, concurrency, and cold or warm cache conditions. Trace relevant CPU, allocation, copy, synchronization, and I/O costs across boundaries. Separate per-call work, invocation frequency, critical-path latency, and peak or retained memory. Check whether offloading shifts contention to another executor. Look for N+1 calls, per-item transactions, scans, repeated encoding, or serialized I/O. Check whether cache keys, invalidation, eviction, or retries amplify work or memory.
+2. **Locate resource bounds.** For batching, queues, fan-out, growing cardinality, or background work, use [resource and trigger evidence](../code-review/references/execution-evidence.md#resource-and-trigger-evidence). Identify what work occurs before a limit takes effect and which paths bypass admission or pacing. For maintenance, account for write amplification, temporary space, backlog, and interference with foreground work.
+3. **Measure when it affects the conclusion.** Use focused benchmarks, profiles, or load tests. Compare equivalent environments, configurations, workloads, warmup, and offered concurrency. Interleave base/head runs when noisy. Report throughput, CPU per completed operation, and tail latency where relevant, with admission failures, saturation, and environment limits. Vet any reported speedup or regression for bottleneck validity, production tuning, physical limits, error count, alternating repeatability, end-to-end relevance, and proof that work actually ran (mark `inconclusive` if confounded).
+
+Return the source-backed cost model and material workload unknowns even on a clean pass. Distinguish source-derived costs, measured results, and unresolved assumptions. Use the [shared review format](../code-review/SKILL.md#deliver-the-review) for actionable findings, including the triggering workload and the cost delta or contended resource.

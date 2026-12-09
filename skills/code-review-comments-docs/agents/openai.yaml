@@ -1,0 +1,7 @@
+interface:
+  display_name: "Comments & Docs Review"
+  short_description: "Enforce Why/interface-What/no-How comments and doc accuracy"
+  default_prompt: "Use $code-review-comments-docs to audit comments and code-linked docs for forbidden How narration/workarounds, code-doc drift, and duplicated defaults."
+
+policy:
+  allow_implicit_invocation: false

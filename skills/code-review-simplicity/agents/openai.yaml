@@ -1,0 +1,7 @@
+interface:
+  display_name: "Code Simplicity Review"
+  short_description: "Review goal alignment, simplicity, and code reuse"
+  default_prompt: "Use $code-review-simplicity to independently review this change from first principles for the simplest sufficient design, existing-code reuse, and necessary interfaces."
+
+policy:
+  allow_implicit_invocation: false

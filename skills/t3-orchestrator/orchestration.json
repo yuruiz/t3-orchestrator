@@ -1,0 +1,58 @@
+{
+  "orchestrator": {
+    "providerInstanceId": "codex",
+    "model": "gpt-5.4",
+    "options": {
+      "reasoningEffort": "high"
+    }
+  },
+  "workers": {
+    "builder": {
+      "providerInstanceId": "codex",
+      "model": "gpt-5.4",
+      "options": {
+        "reasoningEffort": "high"
+      },
+      "allowedReasoningEffortOverrides": [
+        "medium",
+        "xhigh"
+      ]
+    },
+    "reviewer": {
+      "providerInstanceId": "codex",
+      "model": "gpt-5.4",
+      "options": {
+        "reasoningEffort": "high"
+      },
+      "allowedReasoningEffortOverrides": [
+        "medium",
+        "xhigh"
+      ],
+      "secondOpinion": {
+        "providerInstanceId": "antigravity",
+        "model": "gemini-2.5-pro",
+        "options": {
+          "thought_level": "high"
+        }
+      }
+    },
+    "researcher": {
+      "providerInstanceId": "antigravity",
+      "model": "gemini-2.5-pro",
+      "options": {
+        "thought_level": "high"
+      }
+    },
+    "helper": {
+      "providerInstanceId": "codex",
+      "model": "gpt-5.4",
+      "options": {
+        "reasoningEffort": "high"
+      },
+      "allowedReasoningEffortOverrides": [
+        "medium",
+        "xhigh"
+      ]
+    }
+  }
+}

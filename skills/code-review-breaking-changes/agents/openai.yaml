@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Compatibility Review"
+  short_description: "Audit interfaces, upgrades, and migrations"
+  default_prompt: "Use $code-review-breaking-changes to review this change for compatibility breaks."
+
+policy:
+  allow_implicit_invocation: false

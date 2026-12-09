@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deep Module Review"
+  short_description: "Assess module depth, caller knowledge, and locality"
+  default_prompt: "Use $code-review-deep-module to assess this codebase or change for module depth, interface complexity, locality, and testable seams."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Correctness Review"
+  short_description: "Audit contracts, state, errors, and lifecycle"
+  default_prompt: "Use $code-review-correctness to review this change for correctness defects."
+
+policy:
+  allow_implicit_invocation: false

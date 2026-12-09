@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Adversarial Review"
+  short_description: "Try to break invariants before merge"
+  default_prompt: "Use $code-review-adversarial to attack this change and find missed failure paths."
+
+policy:
+  allow_implicit_invocation: false

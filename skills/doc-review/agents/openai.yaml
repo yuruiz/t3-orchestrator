@@ -1,0 +1,7 @@
+interface:
+  display_name: "Doc Review"
+  short_description: "Review document purpose, audience, context, and flow"
+  default_prompt: "请使用 $doc-review 审阅目标文档，检查目标与必要背景、内容聚焦、受众知识背景、阅读场景和逻辑连贯性，并给出有原文依据的最小修改建议。"
+
+policy:
+  allow_implicit_invocation: false

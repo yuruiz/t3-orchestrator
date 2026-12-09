@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Code Review"
+  short_description: "Review large infrastructure changes before merge"
+  default_prompt: "Use $code-review to run a complete review of this infrastructure pull request."
+
+policy:
+  allow_implicit_invocation: true

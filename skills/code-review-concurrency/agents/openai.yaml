@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Concurrency Review"
+  short_description: "Audit synchronization and publication safety"
+  default_prompt: "Use $code-review-concurrency to review this change for concurrency defects."
+
+policy:
+  allow_implicit_invocation: false

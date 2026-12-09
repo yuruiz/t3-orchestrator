@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Performance Review"
+  short_description: "Audit scalability and resource regressions"
+  default_prompt: "Use $code-review-performance to review this change for performance risks."
+
+policy:
+  allow_implicit_invocation: false

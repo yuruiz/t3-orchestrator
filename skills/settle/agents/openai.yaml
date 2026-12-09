@@ -1,0 +1,6 @@
+interface:
+  display_name: "Settle T3 Thread"
+  short_description: "Finish and settle the current T3 Thread"
+  default_prompt: "Use $settle to finish and settle the current T3 Thread."
+policy:
+  allow_implicit_invocation: false

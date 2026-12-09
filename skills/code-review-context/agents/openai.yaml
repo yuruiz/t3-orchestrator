@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Review Context"
+  short_description: "Map contracts and lifecycle before review"
+  default_prompt: "Use $code-review-context to establish review context for this infrastructure change."
+
+policy:
+  allow_implicit_invocation: false

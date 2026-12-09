@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Testing Review"
+  short_description: "Assess tests for core behavior and regressions"
+  default_prompt: "Use $code-review-testing to assess which tests protect this change's core behavior and where they would miss a regression."
+
+policy:
+  allow_implicit_invocation: false

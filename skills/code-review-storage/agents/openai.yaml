@@ -1,0 +1,7 @@
+interface:
+  display_name: "Infrastructure Storage Review"
+  short_description: "Audit durable state and data lifecycle"
+  default_prompt: "Use $code-review-storage to review this change for storage lifecycle defects."
+
+policy:
+  allow_implicit_invocation: false

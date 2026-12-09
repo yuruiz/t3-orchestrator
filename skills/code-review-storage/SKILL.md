@@ -1,0 +1,11 @@
+---
+name: code-review-storage
+description: Review large infrastructure-system changes to durable data, metadata, logs, files, indexes, compaction, garbage collection, backup/restore, and recovery for lifecycle and durability correctness. Use for pull requests that read, write, migrate, publish, or delete persisted state.
+disable-model-invocation: true
+---
+
+1. **Trace the artifact lifecycle.** Follow affected writers and consumers through creation, durable publication, reads, replacement, cleanup, and recovery. Include affected maintenance, import, repair, backup, index, and GC paths. Verify the order of artifact writes, versioned metadata, authoritative pointers, caches, and notifications so readers can resolve durable results when advertised. Follow partial writes and orphaned artifacts to recovery or reclamation.
+2. **Check reference migration and reclamation.** Identify the exact live reference when temporary protection ends and the reclaimability check at actual deletion. When metadata moves or full task records become summaries, follow each consumer's reference check after old records retire. Cover supported flag combinations, missing entries, failed metadata reads, and queued reclamation decisions that may outlive the state they examined.
+3. **Verify durable state and recovery.** Check identity, path and key validation, metadata encoding, generation checks, and transaction limits where affected. Follow retry and replay across replacement and deletion. Verify that cleanup failures can recover, stale work cannot resurrect removed references, and readers can resolve the final state from each authoritative store after restart. When child metadata becomes embedded in a parent, distinguish child-only retirement from whole-parent deletion. To justify or remove a separate child write during parent deletion, trace counters, external task rows, files, and retry behavior; embedded membership alone proves neither the need for that write nor the safety of removing it.
+
+Use [boundary evidence](../code-review/references/execution-evidence.md#boundary-evidence) for publication, protection release, and recovery. Return the artifact and transition, the enforcing reference or missing path, and the effect on durable state or readers. Use the [shared review format](../code-review/SKILL.md#deliver-the-review) for actionable findings.

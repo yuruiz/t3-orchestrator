@@ -1,0 +1,7 @@
+interface:
+  display_name: "Distributed Systems Review"
+  short_description: "Audit protocols, recovery, and compatibility"
+  default_prompt: "Use $code-review-distributed to review this change for distributed-system defects."
+
+policy:
+  allow_implicit_invocation: false
