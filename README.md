@@ -31,6 +31,22 @@ flowchart LR
 - **Memory is a verifiable cache.** `t3-memory` separates fast online note capture from offline consolidation (**Dreaming**) into evidence-backed topic pages, committed atomically on `$settle`.
 - **Cross-family rigor.** `arena` competes on pure design with a hidden rubric and blind cross-vendor judge before coding; `code-review` runs specialist dimensions, falsifies claims, and simplifies flawed mechanisms instead of piling on patches.
 
+## Configure Harness & Models
+
+Every role's harness (`providerInstanceId`), model, and reasoning options live in [`skills/t3-orchestrator/orchestration.json`](skills/t3-orchestrator/orchestration.json). Mix any harnesses available in T3 Code (e.g., `codex`, `claude`, `antigravity`) per role—or point all roles to a single harness:
+
+```json
+{
+  "orchestrator": { "providerInstanceId": "codex", "model": "gpt-5.4", "options": { "reasoningEffort": "high" } },
+  "workers": {
+    "builder":    { "providerInstanceId": "codex", "model": "gpt-5.4", "options": { "reasoningEffort": "high" } },
+    "reviewer":   { "providerInstanceId": "codex", "model": "gpt-5.4", "secondOpinion": { "providerInstanceId": "antigravity", "model": "gemini-2.5-pro" } },
+    "researcher": { "providerInstanceId": "antigravity", "model": "gemini-2.5-pro", "options": { "thought_level": "high" } },
+    "helper":     { "providerInstanceId": "codex", "model": "gpt-5.4", "options": { "reasoningEffort": "high" } }
+  }
+}
+```
+
 ## Included Skills (`skills/`)
 
 | Layer | Skills |
@@ -48,7 +64,7 @@ Paste this prompt into your T3 Code agent:
 Deploy https://github.com/yuruiz/t3-orchestrator for my local T3 Code environment:
 
 1. Clone (or update) the repo to ~/.t3-orchestrator and symlink every directory under skills/* as siblings into my active agent skills directory (e.g., ~/.codex/skills, ~/.claude/skills, or my T3 provider's skills folder) without deleting existing skills.
-2. Call orchestrator_capabilities (if available) to inspect my available T3 providers and models, then update ~/.t3-orchestrator/skills/t3-orchestrator/orchestration.json so orchestrator, builder, reviewer (+ cross-family secondOpinion if a second provider exists), researcher, and helper use valid providerInstanceId/model pairs. Ask me first if my preferred models are unclear.
+2. Call orchestrator_capabilities (if available) to inspect my available T3 harnesses/providers and models, then update ~/.t3-orchestrator/skills/t3-orchestrator/orchestration.json with my chosen harness + model combination for orchestrator, builder, reviewer (+ cross-family secondOpinion if a second harness exists), researcher, and helper. Ask me first if my preferred harness/model pairs are unclear.
 3. Ensure $HOME/artifact exists (or reuse my existing ARTIFACT_ROOT). Ask whether to enable orchestration globally (e.g., ~/.codex/AGENTS.md, ~/.claude/CLAUDE.md) or only for the current project (project AGENTS.md / CLAUDE.md), then idempotently inject ARTIFACT_ROOT and the block from skills/t3-orchestrator/references/bootstrap.md (between the t3-orchestration-default markers) into the chosen target(s) without clobbering existing rules.
 4. Run python3 scripts/check_repo.py and the unit tests under skills/t3-orchestrator/tests and skills/t3-memory/tests, then summarize the installed paths and configured models.
 ```
@@ -60,7 +76,7 @@ git clone https://github.com/yuruiz/t3-orchestrator.git && cd t3-orchestrator
 for d in skills/*/; do ln -sfn "$(pwd)/$d" "$HOME/.codex/skills/$(basename "$d")"; done
 ```
 
-1. Set your providers/models in [`skills/t3-orchestrator/orchestration.json`](skills/t3-orchestrator/orchestration.json).
+1. Customize each role's harness (`providerInstanceId`) + model combination in [`skills/t3-orchestrator/orchestration.json`](skills/t3-orchestrator/orchestration.json).
 2. Add [`skills/t3-orchestrator/references/bootstrap.md`](skills/t3-orchestrator/references/bootstrap.md) and `ARTIFACT_ROOT=$HOME/artifact` to your global or project `AGENTS.md` / `CLAUDE.md`.
 3. Verify locally:
    ```bash
