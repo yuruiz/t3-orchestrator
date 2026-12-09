@@ -40,13 +40,28 @@ flowchart LR
 
 ## Quick Start
 
+### Option A: Let Your Agent Deploy It
+
+Paste this prompt into your T3 Code agent:
+
+```text
+Deploy https://github.com/yuruiz/t3-orchestrator for my local T3 Code environment:
+
+1. Clone (or update) the repo to ~/.t3-orchestrator and symlink every directory under skills/* as siblings into my active agent skills directory (e.g., ~/.codex/skills, ~/.claude/skills, or my T3 provider's skills folder) without deleting existing skills.
+2. Call orchestrator_capabilities (if available) to inspect my available T3 providers and models, then update ~/.t3-orchestrator/skills/t3-orchestrator/orchestration.json so orchestrator, builder, reviewer (+ cross-family secondOpinion if a second provider exists), researcher, and helper use valid providerInstanceId/model pairs. Ask me first if my preferred models are unclear.
+3. Ensure $HOME/artifact exists (or reuse my existing ARTIFACT_ROOT). Ask whether to enable orchestration globally (e.g., ~/.codex/AGENTS.md, ~/.claude/CLAUDE.md) or only for the current project (project AGENTS.md / CLAUDE.md), then idempotently inject ARTIFACT_ROOT and the block from skills/t3-orchestrator/references/bootstrap.md (between the t3-orchestration-default markers) into the chosen target(s) without clobbering existing rules.
+4. Run python3 scripts/check_repo.py and the unit tests under skills/t3-orchestrator/tests and skills/t3-memory/tests, then summarize the installed paths and configured models.
+```
+
+### Option B: Manual Setup
+
 ```bash
 git clone https://github.com/yuruiz/t3-orchestrator.git && cd t3-orchestrator
 for d in skills/*/; do ln -sfn "$(pwd)/$d" "$HOME/.codex/skills/$(basename "$d")"; done
 ```
 
 1. Set your providers/models in [`skills/t3-orchestrator/orchestration.json`](skills/t3-orchestrator/orchestration.json).
-2. Add [`skills/t3-orchestrator/references/bootstrap.md`](skills/t3-orchestrator/references/bootstrap.md) and `ARTIFACT_ROOT=$HOME/artifact` to your global `AGENTS.md` / `CLAUDE.md`.
+2. Add [`skills/t3-orchestrator/references/bootstrap.md`](skills/t3-orchestrator/references/bootstrap.md) and `ARTIFACT_ROOT=$HOME/artifact` to your global or project `AGENTS.md` / `CLAUDE.md`.
 3. Verify locally:
    ```bash
    python3 -m unittest discover -s skills/t3-orchestrator/tests
